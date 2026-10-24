@@ -1,0 +1,7 @@
+{
+  "test_images": 3240,
+  "test_accuracy": 0.9358024691358025,
+  "macro_f1": 0.9327475368889526,
+  "checkpoint_epoch": 2,
+  "checkpoint_validation_loss": 0.17848362335360343
+}

@@ -1,0 +1,11 @@
+,annual crop land,forest,brushland or shrubland,highway or road,industrial buildings or commercial buildings,pasture land,permanent crop land,residential buildings or homes or apartments,river,lake or sea
+annual crop land,337,0,1,2,0,4,3,0,7,2
+forest,0,351,3,0,0,1,0,0,0,3
+brushland or shrubland,1,5,334,1,0,3,6,3,0,4
+highway or road,4,2,1,283,2,1,1,1,7,0
+industrial buildings or commercial buildings,1,0,1,4,296,0,0,0,0,0
+pasture land,0,4,10,2,0,227,0,0,0,1
+permanent crop land,21,0,17,7,7,8,235,4,0,0
+residential buildings or homes or apartments,0,0,2,3,9,0,0,351,0,0
+river,3,1,2,22,0,6,1,0,260,1
+lake or sea,0,0,0,0,0,2,0,0,1,358
