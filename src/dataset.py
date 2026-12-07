@@ -29,7 +29,7 @@ class EuroSATDataset(Dataset):
         return image, label
 
 
-def create_dataloaders(batch_size=32):
+def create_dataloaders(batch_size=32, dataset_id="tanganke/eurosat"):
     project_root = Path(__file__).resolve().parent.parent
 
     with (project_root / "data" / "splits.json").open(
@@ -38,7 +38,7 @@ def create_dataloaders(batch_size=32):
         split_info = json.load(file)
 
     print("Loading EuroSAT...")
-    dataset = load_dataset("tanganke/eurosat", split="train")
+    dataset = load_dataset(dataset_id, split="train")
 
     weights = MobileNet_V3_Small_Weights.DEFAULT
     transform = weights.transforms()

@@ -1,0 +1,83 @@
+{
+  "dataset": {
+    "id": "tanganke/eurosat",
+    "split_seed": 42,
+    "test_fraction": 0.15,
+    "validation_fraction": 0.15
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "training": {
+    "epochs": 20,
+    "batch_size": 16,
+    "optimizer": "Adam",
+    "head_learning_rate": 0.001,
+    "features_learning_rate": 0.0001,
+    "checkpoint_selection": "lowest_validation_loss"
+  },
+  "model": {
+    "architecture": "MobileNetV3-Small",
+    "pretrained_weights": "MobileNet_V3_Small_Weights.DEFAULT",
+    "num_classes": 10
+  },
+  "data_loader": {
+    "shuffle": true,
+    "num_workers": 0
+  },
+  "strategies": [
+    {
+      "id": "E1",
+      "name": "Frozen feature extractor",
+      "unfreeze_last_blocks": 0
+    },
+    {
+      "id": "E2",
+      "name": "Fine-tune final 3 feature blocks",
+      "unfreeze_last_blocks": 3
+    },
+    {
+      "id": "E3",
+      "name": "Fine-tune full network",
+      "unfreeze_last_blocks": null
+    }
+  ],
+  "augmentations": [
+    {
+      "id": "none",
+      "name": "No augmentation",
+      "horizontal_flip_probability": 0.0,
+      "vertical_flip_probability": 0.0,
+      "rotation_degrees": null
+    },
+    {
+      "id": "flips",
+      "name": "Random horizontal/vertical flips",
+      "horizontal_flip_probability": 0.5,
+      "vertical_flip_probability": 0.5,
+      "rotation_degrees": null
+    },
+    {
+      "id": "rotations",
+      "name": "Random rotations (-30 to +30 degrees)",
+      "horizontal_flip_probability": 0.0,
+      "vertical_flip_probability": 0.0,
+      "rotation_degrees": [
+        -30,
+        30
+      ]
+    },
+    {
+      "id": "combined",
+      "name": "Flips and rotations (-30 to +30 degrees)",
+      "horizontal_flip_probability": 0.5,
+      "vertical_flip_probability": 0.5,
+      "rotation_degrees": [
+        -30,
+        30
+      ]
+    }
+  ]
+}

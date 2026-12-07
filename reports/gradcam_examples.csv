@@ -1,0 +1,5 @@
+dataset_index,predicted_class,actual_class,correct
+5732,brushland or shrubland,brushland or shrubland,True
+15165,residential buildings or homes or apartments,residential buildings or homes or apartments,True
+3402,brushland or shrubland,forest,False
+12459,forest,pasture land,False
